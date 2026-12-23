@@ -177,3 +177,15 @@ document.addEventListener('keydown', (e) => {
 });
 
 updateDisplay();
+
+/* ============ ПЕРЕКЛЮЧАТЕЛЬ ТЕМЫ (солнце/луна) ============ */
+const themeToggle = document.getElementById('theme-toggle');
+const savedTheme = localStorage.getItem('theme'); // 'light' | 'dark' | null
+if (savedTheme === 'light') {
+  document.body.classList.add('light');
+}
+themeToggle.addEventListener('click', () => {
+  const isLight = document.body.classList.toggle('light');
+  localStorage.setItem('theme', isLight ? 'light' : 'dark');
+  themeToggle.setAttribute('aria-label', isLight ? 'Включить тёмную тему' : 'Включить светлую тему');
+});
